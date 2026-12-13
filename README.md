@@ -1,4 +1,4 @@
-![Tests](https://github.com/kurora1/blog_project_training/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/kurora1/blog_project_training/.actions/workflows/tests.yml/badge.svg)
 # blog_project_traning
 
 REST API для блога с постами и комментариями. 
