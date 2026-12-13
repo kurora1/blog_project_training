@@ -18,7 +18,7 @@ def create_comment(post_id: int, comment: CommentCreate, db: Session = Depends(g
     db_comment = Comment(
         post_id=post_id,
         text = comment.text,
-        author = current_user,
+        author = current_user.username,
         created_at = datetime.now().isoformat(),
         updated_at = datetime.now().isoformat()
     )
