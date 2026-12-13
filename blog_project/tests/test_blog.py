@@ -14,7 +14,7 @@ def client():
 @pytest.fixture
 def auth_token(client):
     client.post("/registr", json={"username": "testname", "password": "testpassword"})
-    responce = client.post("/login", json={"username": "testname", "password": "testpassword"})
+    responce = client.post("/login", data={"username": "testname", "password": "testpassword"})
     token = responce.json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
 
