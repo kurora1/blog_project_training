@@ -16,7 +16,7 @@ jobs:
        env:
         POSTGRES_USER: myuser
         POSTGRES_PASSWORD: mypassword
-        POSTGRES_BD: blogdb
+        POSTGRES_DB: blogdb
        ports:
         - 5432:5432
        options: >-
