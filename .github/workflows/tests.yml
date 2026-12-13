@@ -40,4 +40,4 @@ jobs:
                 DATABASE_URL: postgresql+psycopg://myuser:mypassword@localhost:5432/blogdb
                 SECRET_KEY: "testing-secret-key-for-ci"
               run: |
-              pytest tests/ -v
+                pytest tests/ -v
