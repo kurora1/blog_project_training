@@ -11,8 +11,15 @@ def client():
 
     Base.metadata.drop_all(bind=engine)
 
+@pytest.fixture
+def auth_token(client):
+    client.post("/registr", json={"username": "testname", "password": "testpassword"})
+    responce = client.post("/login", json={"username": "testname", "password": "testpassword"})
+    token = responce.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
 def test_create_post(client):
-    response = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"})
+    response = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token)
     assert response.status_code == 201
     data = response.json()
     assert data["title"] == "Тест"
@@ -28,25 +35,25 @@ def test_get_post_id(client):
     assert response.status_code == 404
 
 def test_patch_post(client):
-    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}).json()
-    responce = client.patch(f"/posts/{post_id["id"]}", json={"content": "Обновленое тело"})
+    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token).json()
+    responce = client.patch(f"/posts/{post_id["id"]}", json={"content": "Обновленое тело"}, headers=auth_token)
     assert responce.status_code == 201
     data = responce.json()
     assert data["content"] == "Обновленое тело"
     assert data["updated_at"] != data["created_at"]
 
 def test_create_comment(client):
-    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}).json()
-    response = client.post(f"/posts/{post_id["id"]}/comments", json={"text": "Тест", "author": "Автор"})
+    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token).json()
+    response = client.post(f"/posts/{post_id["id"]}/comments", json={"text": "Тест", "author": "Автор"}, headers=auth_token)
     assert response.status_code == 201
     data = response.json()
     assert data["text"] == "Тест"
     assert "id" in data
 
 def test_patch_comment(client):
-    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}).json()
-    comment_id = client.post(f"/posts/{post_id["id"]}/comments/", json={"text": "Тест", "author": "Автор"}).json()
-    response = client.patch(f"/comments/{comment_id["id"]}", json={"text": "Обновление"})
+    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token).json()
+    comment_id = client.post(f"/posts/{post_id["id"]}/comments/", json={"text": "Тест", "author": "Автор"}, headers=auth_token).json()
+    response = client.patch(f"/comments/{comment_id["id"]}", json={"text": "Обновление"}, headers=auth_token)
     assert response.status_code == 201
     data = response.json()
     assert data["text"] == "Обновление"
@@ -54,13 +61,13 @@ def test_patch_comment(client):
 
 
 def test_delete_post(client):
-    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}).json()
-    response = client.delete(f"/posts/{post_id["id"]}")
+    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token).json()
+    response = client.delete(f"/posts/{post_id["id"]}", headers=auth_token)
     assert response.status_code == 200
 
 def test_patch_post_not_found(client):
-    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}).json()
-    response = client.patch(f"/posts/{post_id["id"]}", json={})
+    post_id = client.post("/posts/", json={"title": "Тест", "content": "Тело", "author": "Автор"}, headers=auth_token).json()
+    response = client.patch(f"/posts/{post_id["id"]}", json={}, headers=auth_token)
     assert response.status_code == 400
-    response = client.patch("/posts/999", json={"content": "Обновленное тело"})
+    response = client.patch("/posts/999", json={"content": "Обновленное тело"}, headers=auth_token)
     assert response.status_code == 404
