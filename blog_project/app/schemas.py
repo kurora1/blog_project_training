@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, computed_field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 from datetime import datetime
 
@@ -18,7 +18,7 @@ class BlogOut(BaseModel):
     content: str
     author: str
     created_at: datetime
-    updated_at: str
+    updated_at: datetime
 
 
 class CommentCreate(BaseModel):
@@ -33,8 +33,8 @@ class CommentOut(BaseModel):
     post_id: int
     text: str
     author: str
-    created_at: str
-    updated_at: str
+    created_at: datetime
+    updated_at: datetime
 
 class UserCreate(BaseModel):
     username: str
@@ -42,5 +42,5 @@ class UserCreate(BaseModel):
 
 class UserOut(BaseModel):
     username: str
-    created_at: str
+    created_at: datetime
     is_active: bool
