@@ -1,6 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
-from app.database import SessionLocal, engine, Base
+from app.database import AsyncSessionLocal, engine, Base
 from main import app
 
 @pytest.fixture
