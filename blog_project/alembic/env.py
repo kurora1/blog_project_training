@@ -51,6 +51,8 @@ def do_run_migrations(connection):
         context.run_migrations()
 
 async def run_async_migrations():
+    from app.database import DATABASE_URL
+    config.set_main_option("sqlalchemy.url", DATABASE_URL)
     connectable = async_engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
