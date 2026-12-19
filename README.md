@@ -1,5 +1,5 @@
 [![Tests](https://github.com/kurora1/blog_project_traning/actions/workflows/tests.yml/badge.svg)](https://github.com/kurora1/blog_project_traning/actions/workflows/tests.yml)
-# blog_project_traning
+# blog_project_training
 
 REST API для блога с постами и комментариями. 
 Реализована JWT-аутентификация, разграничение прав доступа (только автор может редактировать/удалять свои записи), пагинация и каскадное удаление.
