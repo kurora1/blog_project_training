@@ -4,10 +4,11 @@ sqlalchemy
 psycopg[binary]
 pydantic
 alembic
-pytest
-httpx2
+pytest-asyncio
+httpx
 python-jose[cryptography]
 passlib[bcrypt]
 python-multipart
 asyncpg
 greenlet
+aiosqlite

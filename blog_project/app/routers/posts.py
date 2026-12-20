@@ -19,8 +19,8 @@ async def create_post(post: BlogCreate, db: AsyncSession = Depends(get_db), curr
         title = post.title,
         content = post.content,
         author = current_user.username,
-        created_at = datetime.now().isoformat(),
-        updated_at = datetime.now().isoformat()
+        created_at = datetime.now(),
+        updated_at = datetime.now()
     )
     db.add(db_post)
     await db.commit()
@@ -55,7 +55,7 @@ async def update_post(post_id: int, post: BlogUpdate, db: AsyncSession = Depends
     if len(data) == 0:
         raise HTTPException(400, f"Нечего не поменял")
     
-    data["updated_at"] = datetime.now().isoformat()
+    data["updated_at"] = datetime.now()
 
     for key, values in data.items():
         setattr(db_post, key, values)

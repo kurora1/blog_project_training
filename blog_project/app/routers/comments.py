@@ -21,8 +21,8 @@ async def create_comment(post_id: int, comment: CommentCreate, db: AsyncSession 
         post_id=post_id,
         text = comment.text,
         author = current_user.username,
-        created_at = datetime.now().isoformat(),
-        updated_at = datetime.now().isoformat()
+        created_at = datetime.now(),
+        updated_at = datetime.now()
     )
     db.add(db_comment)
     await db.commit()
@@ -59,7 +59,7 @@ async def update_comment(comment_id: int, comment: CommentUpdate, db: AsyncSessi
     if len(data) == 0:
         raise HTTPException(400, "Ничего не поменялось")
     
-    data["updated_at"] = datetime.now().isoformat()
+    data["updated_at"] = datetime.now()
 
     for key, value in data.items():
         setattr(db_comment, key, value)

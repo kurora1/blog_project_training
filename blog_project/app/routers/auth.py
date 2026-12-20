@@ -18,7 +18,7 @@ async def registration_user(user: UserCreate, db: AsyncSession = Depends(get_db)
     user_db = User(
         username = user.username,
         hashed_password = hashed_password,
-        created_at = datetime.now().isoformat()
+        created_at = datetime.now()
     )
 
     db.add(user_db)
